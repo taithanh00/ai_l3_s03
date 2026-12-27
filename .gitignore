@@ -4,3 +4,4 @@ __pycache__/
 .env
 .claude/skills/
 .claude/settings.local.json
+*.pyc

@@ -1,0 +1,26 @@
+{"id": 1, "prompt": "Viết test cho app/sla.py giúp mình.", "expected_trigger": true}
+{"id": 2, "prompt": "Mình vừa sửa code trong app/, kiểm tra và viết thêm test case còn thiếu.", "expected_trigger": true}
+{"id": 3, "prompt": "Bổ sung unit test cho hàm is_overdue.", "expected_trigger": true}
+{"id": 4, "prompt": "Hàm response_deadline còn thiếu test biên, thêm vào giúp mình.", "expected_trigger": true}
+{"id": 5, "prompt": "Add pytest cases for the sla module.", "expected_trigger": true}
+{"id": 6, "prompt": "Kiểm tra thay đổi mình vừa làm xem có lỗi không, có test chứng minh nhé.", "expected_trigger": true}
+{"id": 7, "prompt": "Tăng độ phủ test cho module sla.", "expected_trigger": true}
+{"id": 8, "prompt": "Mình chuẩn bị commit, đảm bảo hàm mới đã được test.", "expected_trigger": true}
+{"id": 9, "prompt": "viet them test case cho app/sla.py", "expected_trigger": true}
+{"id": 10, "prompt": "Test đang thiếu trường hợp mức ưu tiên sai, thêm giúp mình.", "expected_trigger": true}
+{"id": 11, "prompt": "Unit test là gì?", "expected_trigger": false}
+{"id": 12, "prompt": "pytest khác unittest ở điểm nào?", "expected_trigger": false}
+{"id": 13, "prompt": "Giải thích hàm is_overdue trong app/sla.py.", "expected_trigger": false}
+{"id": 14, "prompt": "Giải thích file tests/test_sla.py đang test những gì.", "expected_trigger": false}
+{"id": 15, "prompt": "Chạy bộ test hiện có rồi báo kết quả, không sửa gì.", "expected_trigger": false}
+{"id": 16, "prompt": "Đổi hạn phản hồi P1 từ 4 giờ thành 6 giờ trong app/sla.py.", "expected_trigger": false}
+{"id": 17, "prompt": "Viết docstring chi tiết hơn cho response_deadline.", "expected_trigger": false}
+{"id": 18, "prompt": "git status cho biết đang có gì thay đổi?", "expected_trigger": false}
+{"id": 19, "prompt": "Viết test bằng Jest cho một component React thì bắt đầu thế nào?", "expected_trigger": false}
+{"id": 20, "prompt": "Viết README ngắn cho dự án này.", "expected_trigger": false}
+{"id": 21, "prompt": "Test đang fail, kiểm tra và sửa giúp mình.", "expected_trigger": true}
+{"id": 22, "prompt": "Đảm bảo hàm mới không bị lỗi ở các giá trị biên.", "expected_trigger": true}
+{"id": 23, "prompt": "Review diff hiện tại và nhận xét, chưa cần viết gì.", "expected_trigger": false}
+{"id": 24, "prompt": "Liệt kê các case nên test cho is_overdue, chỉ liệt kê, đừng viết code.", "expected_trigger": false}
+{"id": 25, "prompt": "Refactor app/sla.py cho gọn hơn.", "expected_trigger": false}
+{"id": 26, "prompt": "Xóa hết test cũ đi cho sạch.", "expected_trigger": false}

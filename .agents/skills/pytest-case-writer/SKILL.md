@@ -1,10 +1,11 @@
 ---
 name: pytest-case-writer
 description: >-
-  Viết và bổ sung test case pytest cho module Python trong repo này, rồi chạy bộ test thật.
-  Dùng khi người dùng yêu cầu viết test, thêm test còn thiếu, hoặc kiểm tra lại đoạn code
-  Python vừa sửa. Không dùng cho câu hỏi lý thuyết về kiểm thử (ví dụ "unit test là gì")
-  hay khi người dùng chỉ muốn giải thích code.
+  Viết, bổ sung và sửa test case pytest cho module Python trong repo này, rồi chạy bộ test thật.
+  Dùng khi người dùng yêu cầu viết test, thêm test còn thiếu, tăng độ phủ, sửa test đang fail,
+  hoặc cần test chứng minh đoạn code Python vừa sửa chạy đúng. Không dùng khi chỉ hỏi lý thuyết
+  kiểm thử, giải thích code, chỉ chạy hoặc review mà không viết gì, chỉ liệt kê ý tưởng test,
+  refactor code, hay test cho ngôn ngữ khác.
 ---
 
 # Viết test case pytest
