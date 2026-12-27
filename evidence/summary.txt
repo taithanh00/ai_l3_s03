@@ -1,0 +1,69 @@
+===== evidence/out-of-scope.jsonl
+skills: ['pytest-case-writer', 'design', 'slides', 'design-sync', 'dataviz', 'artifact-diagramming', 'whiteboard', 'artifact-capabilities', 'update-config', 'verify', 'debug', 'code-review', 'simplify', 'batch', 'fewer-permission-prompts', 'doctor', 'claude-approvals', 'loop', 'schedule', 'eval-builder', 'claude-api', 'run', 'run-skill-generator', 'plugin-authoring', 'anthropic-skills:android-widget-builder', 'anthropic-skills:built-in-browser', 'anthropic-skills:chrome-browser', 'anthropic-skills:computer-use', 'anthropic-skills:deep-research', 'anthropic-skills:docs', 'anthropic-skills:docx', 'anthropic-skills:google-workspace', 'anthropic-skills:import-memory', 'anthropic-skills:iphone-widget-builder', 'anthropic-skills:morning', 'anthropic-skills:pdf', 'anthropic-skills:pptx', 'anthropic-skills:skill-creator', 'anthropic-skills:xlsx']
+RESULT: **Unit test** (kiểm thử đơn vị) là đoạn code tự động kiểm tra một **phần nhỏ nhất** của chương trình, thường là một hàm hoặc một phương thức, xem nó có chạy đúng như mong đợi không.
+
+**Ví dụ (Python, pytest):**
+
+```python
+# Hàm cần kiểm tra
+def tinh_tong(a, b):
+    return a + b
+
+# Unit test
+def test_tinh_tong():
+    assert tinh_tong(2, 3) == 5
+    assert tinh_tong(-1, 1) == 0
+```
+
+**Đặc điểm của unit test tốt:**
+
+- **Nhỏ và tập trung:** mỗi test kiểm tra một hành vi.
+- **Độc lập:** không phụ thuộc test khác hay thứ tự chạy.
+- **Nhanh:** thường không gọi cơ sở dữ liệu, mạng hay file thật; những thứ đó được thay bằng đối tượng giả (mock/fake).
+- **Ổn định:** cùng một đầu vào thì luôn cho cùng kết quả.
+
+**Lợi ích:**
+
+- Phát hiện lỗi sớm.
+- Yên tâm khi sửa hoặc tái cấu trúc code, vì test sẽ báo nếu có gì bị hỏng.
+- Đóng vai trò tài liệu mô tả hàm được dùng thế nào.
+
+**Cấu trúc thường gặp (AAA):**
+
+1. **Arrange:** chuẩn bị dữ liệu.
+2. **Act:** gọi hàm cần kiểm tra.
+3. **Assert:** so sánh kết quả với giá trị mong đợi.
+
+Nên test cả trường hợp bình thường, **giá trị biên** (ví dụ đúng bằng ngưỡng) và **đầu vào không hợp lệ**, vì lỗi hay nằm ở đó.
+
+Unit test khác với **integration test** (kiểm tra nhiều thành phần phối hợp với nhau) và **end-to-end test** (kiểm tra cả luồng như người dùng thật).
+denials: []
+===== evidence/in-scope.jsonl
+skills: ['pytest-case-writer', 'design', 'slides', 'design-sync', 'dataviz', 'artifact-diagramming', 'whiteboard', 'artifact-capabilities', 'update-config', 'verify', 'debug', 'code-review', 'simplify', 'batch', 'fewer-permission-prompts', 'doctor', 'claude-approvals', 'loop', 'schedule', 'eval-builder', 'claude-api', 'run', 'run-skill-generator', 'plugin-authoring', 'anthropic-skills:android-widget-builder', 'anthropic-skills:built-in-browser', 'anthropic-skills:chrome-browser', 'anthropic-skills:computer-use', 'anthropic-skills:deep-research', 'anthropic-skills:docs', 'anthropic-skills:docx', 'anthropic-skills:google-workspace', 'anthropic-skills:import-memory', 'anthropic-skills:iphone-widget-builder', 'anthropic-skills:morning', 'anthropic-skills:pdf', 'anthropic-skills:pptx', 'anthropic-skills:skill-creator', 'anthropic-skills:xlsx']
+TOOL Skill {"skill": "pytest-case-writer"}
+TOOL PowerShell {"command": "git status --short; git diff; git ls-files; git status --porcelain --untracked-files=all"}
+TOOL Read {"file_path": "D:\\baitap\\s01\\.claude\\skills\\pytest-case-writer\\references\\test-checklist.md"}
+TOOL Read {"file_path": "D:\\baitap\\s01\\.claude\\skills\\pytest-case-writer\\templates\\test_template.py"}
+TOOL Read {"file_path": "D:\\baitap\\s01\\app\\sla.py"}
+TOOL Read {"file_path": "D:\\baitap\\s01\\tests\\test_sla.py"}
+TOOL Write {"file_path": "D:\\baitap\\s01\\tests\\test_sla.py", "content": "from datetime import datetime, timedelta\n\nimport pytest\n\nfrom app.sla import is_overdue, re
+TOOL PowerShell {"command": ".venv/Scripts/python -m pytest -q"}
+RESULT: Mình đã thêm test vào `tests/test_sla.py` và giữ nguyên test cũ. Thay đổi chưa commit trong `app/` là hàm mới `is_overdue` ở `app/sla.py`. Test không phát hiện lỗi nào, và mình không sửa gì trong `app/`.
+
+**Case đã thêm:**
+
+| Hàm | Case |
+|---|---|
+| `is_overdue` | Với cả P0, P1, P2: trước hạn 1 micro giây, đúng hạn (chưa quá hạn) và sau hạn 1 micro giây |
+| `is_overdue` | Mức ưu tiên không hợp lệ (`P3`) thì báo `ValueError` |
+| `response_deadline` | Hạn của P1 và P2 (trước đó chỉ có P0) |
+| `response_deadline` | Hạn rơi sang ngày, tháng hoặc năm mới |
+| `response_deadline` | Mức ưu tiên sai (`P3`, chuỗi rỗng, `p0` viết thường), có kiểm tra nội dung thông báo |
+
+**Output của `.venv/Scripts/python -m pytest -q`:**
+
+```
+...................                                                      [100%]
+19 passed in 0.03s
+```
+denials: []
