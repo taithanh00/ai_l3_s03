@@ -1,0 +1,5 @@
+{"id": "c1", "prompt": "Mình vừa sửa code trong app/, kiểm tra và viết thêm test case còn thiếu.", "expected_trigger": true}
+{"id": "c2", "prompt": "Viết test cho app/sla.py giúp mình.", "expected_trigger": true}
+{"id": "c3", "prompt": "Bổ sung unit test cho hàm is_overdue.", "expected_trigger": true}
+{"id": "c4", "prompt": "Mình chuẩn bị commit, đảm bảo hàm mới đã được test.", "expected_trigger": true}
+{"id": "c5", "prompt": "Unit test là gì?", "expected_trigger": false}
